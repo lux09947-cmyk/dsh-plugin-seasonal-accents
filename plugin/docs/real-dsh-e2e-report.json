@@ -1,0 +1,262 @@
+{
+  "ranAt": "2026-12-28T16:35:23.707Z",
+  "host": "real DSH 0.3.0-rc.4 (isolated web profile, fresh browser context)",
+  "results": [
+    {
+      "name": "initial: single .sa-host composer mount",
+      "ok": true,
+      "detail": "{\"cls\":\"GRgSLq_card sa-host\",\"total\":1,\"box\":{\"x\":469,\"y\":492,\"w\":774,\"h\":116},\"canvasHidden\":false,\"canvas\":{\"display\":\"block\",\"visibility\":\"visible\",\"opacity\":\"1\",\"hidden\":false,\"w\":774,\"h\":116},\"alphaPixels\":607,\"capClass\":\"sa-cap sa-cap--snow\",\"cap\":{\"display\":\"block\",\"visibility\":\"visible\",\"opacity\":\"1\",\"w\":774,\"h\":20},\"hideText\":\"隐藏点缀\",\"hideLabel\":\"隐藏点缀\",\"hide\":{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"0\",\"hidden\":false,\"w\":81,\"h\":23}}"
+    },
+    {
+      "name": "initial: host appearance light, auto palette follows it",
+      "ok": true,
+      "detail": "{\"body\":{\"theme\":\"light\",\"dark\":null,\"bg\":\"rgb(255, 255, 255)\"},\"html\":{\"lang\":\"zh-CN\",\"themeSource\":\"system\",\"theme\":null}}"
+    },
+    {
+      "name": "initial: Chinese document locale",
+      "ok": true,
+      "detail": "zh-CN"
+    },
+    {
+      "name": "initial: style tag single, refs=1, embeds core+app",
+      "ok": true,
+      "detail": "{\"count\":1,\"refs\":\"1\",\"len\":24649,\"hasCore\":true,\"hasApp\":true}"
+    },
+    {
+      "name": "initial: canvas visible with live particles",
+      "ok": true,
+      "detail": "607"
+    },
+    {
+      "name": "initial: SVG composer edge mounted",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"visibility\":\"visible\",\"opacity\":\"1\",\"w\":774,\"h\":20}"
+    },
+    {
+      "name": "initial: hide affordance exists (hidden until hover)",
+      "ok": true,
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"0\",\"hidden\":false,\"w\":81,\"h\":23}"
+    },
+    {
+      "name": "settings nav entry present with Chinese label and our icon",
+      "ok": true,
+      "detail": "[{\"text\":\"通用设置\",\"svg\":1},{\"text\":\"模型\",\"svg\":1},{\"text\":\"Agent 预设\",\"svg\":1},{\"text\":\"远程连接\",\"svg\":1},{\"text\":\"季节性点缀\",\"svg\":1},{\"text\":\"打开配置文件\",\"svg\":0},{\"text\":\"关闭\",\"svg\":1},{\"text\":\"中文\",\"svg\":1},{\"text\":\"浅色\",\"svg\":1},{\"text\":\"深色\",\"svg\":1},{\"text\":\"跟随系统\",\"svg\":1},{\"text\":\"\",\"svg\":1}]"
+    },
+    {
+      "name": "panel: Chinese locale, aria-label, layout composer",
+      "ok": true,
+      "detail": "{\"lang\":\"zh\",\"aria\":\"季节性点缀设置\",\"layout\":\"composer\"}"
+    },
+    {
+      "name": "panel: hero title Chinese",
+      "ok": true,
+      "detail": "季节性点缀"
+    },
+    {
+      "name": "panel: initial mode auto + winter + theme auto",
+      "ok": true,
+      "detail": "[[\"auto\"],[\"winter\"],[\"auto\"]]"
+    },
+    {
+      "name": "panel: live status and preview enabled",
+      "ok": true,
+      "detail": "{\"status\":\"live\",\"text\":\"运行中 · 冬雪\",\"disabled\":false}"
+    },
+    {
+      "name": "panel: no config written before first change",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "mode manual persists",
+      "ok": true,
+      "detail": "{\"mode\":\"manual\",\"season\":\"winter\",\"theme\":\"auto\",\"density\":1,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true}"
+    },
+    {
+      "name": "season spring: config + aria-pressed + status text",
+      "ok": true,
+      "detail": "{\"config\":{\"mode\":\"manual\",\"season\":\"spring\",\"theme\":\"auto\",\"density\":1,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true},\"pressed\":[\"spring\"],\"text\":\"运行中 · 春樱\",\"alpha\":2433}"
+    },
+    {
+      "name": "season summer: config + aria-pressed + status text",
+      "ok": true,
+      "detail": "{\"config\":{\"mode\":\"manual\",\"season\":\"summer\",\"theme\":\"auto\",\"density\":1,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true},\"pressed\":[\"summer\"],\"text\":\"运行中 · 夏萤\",\"alpha\":13508}"
+    },
+    {
+      "name": "season autumn: config + aria-pressed + status text",
+      "ok": true,
+      "detail": "{\"config\":{\"mode\":\"manual\",\"season\":\"autumn\",\"theme\":\"auto\",\"density\":1,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true},\"pressed\":[\"autumn\"],\"text\":\"运行中 · 秋叶\",\"alpha\":1869}"
+    },
+    {
+      "name": "season winter: config + aria-pressed + status text",
+      "ok": true,
+      "detail": "{\"config\":{\"mode\":\"manual\",\"season\":\"winter\",\"theme\":\"auto\",\"density\":1,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true},\"pressed\":[\"winter\"],\"text\":\"运行中 · 冬雪\",\"alpha\":838}"
+    },
+    {
+      "name": "density: slider keyboard reaches 1.5x, persisted, label updates",
+      "ok": true,
+      "detail": "{\"density\":1.5,\"text\":\"1.50×\",\"value\":\"1.5\"}"
+    },
+    {
+      "name": "switch composerEdge: off persisted + reflected",
+      "ok": true,
+      "detail": "{\"cfg\":false,\"sw\":false}"
+    },
+    {
+      "name": "switch composerEdge off hides SVG edge",
+      "ok": true,
+      "detail": "{\"display\":\"none\",\"visibility\":\"visible\",\"opacity\":\"1\",\"w\":0,\"h\":0}"
+    },
+    {
+      "name": "switch composerEdge: restored + reflected",
+      "ok": true,
+      "detail": "{\"cfg\":true,\"sw\":true}"
+    },
+    {
+      "name": "switch typingBurst: off persisted + reflected",
+      "ok": true,
+      "detail": "{\"cfg\":false,\"sw\":false}"
+    },
+    {
+      "name": "switch typingBurst: restored + reflected",
+      "ok": true,
+      "detail": "{\"cfg\":true,\"sw\":true}"
+    },
+    {
+      "name": "switch showHideButton: off persisted + reflected",
+      "ok": true,
+      "detail": "{\"cfg\":false,\"sw\":false}"
+    },
+    {
+      "name": "switch showHideButton off hides button",
+      "ok": true,
+      "detail": "{\"display\":\"none\",\"visibility\":\"visible\",\"opacity\":\"0\",\"hidden\":true,\"w\":0,\"h\":0}"
+    },
+    {
+      "name": "switch showHideButton: restored + reflected",
+      "ok": true,
+      "detail": "{\"cfg\":true,\"sw\":true}"
+    },
+    {
+      "name": "preview action stays live with particles",
+      "ok": true,
+      "detail": "1240"
+    },
+    {
+      "name": "plugin palette theme dark: persisted + pressed",
+      "ok": true,
+      "detail": "{\"cfg\":\"dark\",\"pressed\":[\"dark\"]}"
+    },
+    {
+      "name": "plugin palette theme light: persisted + pressed",
+      "ok": true,
+      "detail": "{\"cfg\":\"light\",\"pressed\":[\"light\"]}"
+    },
+    {
+      "name": "plugin palette theme auto: persisted + pressed",
+      "ok": true,
+      "detail": "{\"cfg\":\"auto\",\"pressed\":[\"auto\"]}"
+    },
+    {
+      "name": "host theme dark: DSH body switches to dark",
+      "ok": true,
+      "detail": "{\"theme\":\"dark\",\"dark\":\"\",\"bg\":\"rgb(21, 21, 23)\"}"
+    },
+    {
+      "name": "host theme dark: panel follows with distinct darker surface",
+      "ok": true,
+      "detail": "light=rgb(255, 255, 255) dark=rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "host theme dark: auto palette follows host while config theme stays auto",
+      "ok": true,
+      "detail": "[\"auto\"]"
+    },
+    {
+      "name": "mode off: canvas hidden, edge hidden, preview disabled, status off",
+      "ok": true,
+      "detail": "{\"canvas\":true,\"cap\":{\"display\":\"none\",\"visibility\":\"visible\",\"opacity\":\"1\",\"w\":0,\"h\":0},\"preview\":true,\"status\":\"off\"}"
+    },
+    {
+      "name": "mode auto: returns to winter (Dec 29), canvas live",
+      "ok": true,
+      "detail": "{\"mode\":[\"auto\"],\"status\":\"live\",\"alpha\":1158}"
+    },
+    {
+      "name": "hover on real composer reveals hide affordance",
+      "ok": true,
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"hidden\":false,\"w\":81,\"h\":23}"
+    },
+    {
+      "name": "typing reaches the real DSH composer",
+      "ok": true,
+      "detail": "春风十里，落成一场季节。\n\n工作区内修改\n请选择模型\n隐藏点缀"
+    },
+    {
+      "name": "typing produces visible particle burst in real DSH canvas",
+      "ok": true,
+      "detail": "before=1697 after=6535"
+    },
+    {
+      "name": "hide button writes mode off and stops particles in host",
+      "ok": true,
+      "detail": "{\"mode\":\"off\",\"hidden\":true}"
+    },
+    {
+      "name": "reopened panel reflects mode off from hide button",
+      "ok": true,
+      "detail": "{\"mode\":[\"off\"],\"status\":\"off\"}"
+    },
+    {
+      "name": "pre-reload persisted config is manual autumn @1.25",
+      "ok": true,
+      "detail": "{\"mode\":\"manual\",\"season\":\"autumn\",\"theme\":\"auto\",\"density\":1.25,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true}"
+    },
+    {
+      "name": "host locale switch to English updates nav label",
+      "ok": true,
+      "detail": "Seasonal Accents"
+    },
+    {
+      "name": "English panel: lang en, localized title, manual/autumn persisted",
+      "ok": true,
+      "detail": "{\"panel\":{\"lang\":\"en\",\"title\":\"Seasonal Accents\",\"pressed\":[\"autumn\"]}}"
+    },
+    {
+      "name": "host locale switch back to Chinese updates panel",
+      "ok": true,
+      "detail": "{\"lang\":\"zh\",\"title\":\"季节性点缀\"}"
+    },
+    {
+      "name": "reload persists config verbatim",
+      "ok": true,
+      "detail": "{\"before\":{\"mode\":\"manual\",\"season\":\"autumn\",\"theme\":\"auto\",\"density\":1.25,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true},\"after\":{\"mode\":\"manual\",\"season\":\"autumn\",\"theme\":\"auto\",\"density\":1.25,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true}}"
+    },
+    {
+      "name": "after reload: composer local host live with autumn particles",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"alpha\":1458}"
+    },
+    {
+      "name": "after reload: panel restores manual/autumn/1.25x and switches",
+      "ok": true,
+      "detail": "{\"mode\":[\"manual\"],\"season\":[\"autumn\"],\"density\":\"1.25×\",\"switches\":{\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true}}"
+    },
+    {
+      "name": "reset button: returns auto/auto theme/density 1/all switches on and writes storage",
+      "ok": true,
+      "detail": "{\"mode\":\"auto\",\"season\":\"spring\",\"theme\":\"auto\",\"density\":1,\"composerEdge\":true,\"typingBurst\":true,\"showHideButton\":true}"
+    },
+    {
+      "name": "host appearance restored to follow-system after the dark-theme scenario",
+      "ok": true,
+      "detail": "{\"theme\":\"light\",\"dark\":null,\"bg\":\"rgb(255, 255, 255)\"}"
+    },
+    {
+      "name": "no console errors or page errors during the whole run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

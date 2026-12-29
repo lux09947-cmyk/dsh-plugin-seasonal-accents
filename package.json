@@ -1,0 +1,50 @@
+{
+  "name": "seasonal-accents",
+  "version": "0.1.0",
+  "description": "Zero-dependency configurable multi-season particle accents for composers (spring petals, summer fireflies, autumn leaves, winter snow).",
+  "type": "module",
+  "main": "./dist/seasonal-accents.esm.js",
+  "module": "./dist/seasonal-accents.esm.js",
+  "types": "./dist/types/index.d.ts",
+  "style": "./dist/seasonal-accents.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "style": "./dist/seasonal-accents.css",
+      "import": "./dist/seasonal-accents.esm.js",
+      "default": "./dist/seasonal-accents.esm.js"
+    },
+    "./global": "./dist/seasonal-accents.global.js",
+    "./styles.css": "./dist/seasonal-accents.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "demo",
+    "tests",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.json",
+    "build:types": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "seasonal",
+    "particles",
+    "composer",
+    "canvas",
+    "dsh",
+    "zero-dependency"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

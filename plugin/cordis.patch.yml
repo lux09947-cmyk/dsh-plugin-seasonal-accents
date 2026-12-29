@@ -1,0 +1,7 @@
+# DSH bundle patch: inserts the client-only seasonal accents plugin into the
+# target profile. The host entry is an intentional no-op; every contribution
+# (runtime + settings section + icon) is registered by ./client.js through
+# the documented Cordis client APIs and the DSH module loader.
+- insert:
+    - id: dsh-plugin-seasonal-accents
+      name: dsh-plugin-seasonal-accents

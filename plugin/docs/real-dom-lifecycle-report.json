@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-28T16:33:44.516Z",
+  "browser": "Microsoft Edge (headless Chromium)",
+  "page": "http://127.0.0.1:13269/",
+  "checks": [
+    {
+      "name": "bundle registers itself via window.__ModuleLoader__.load",
+      "ok": true,
+      "detail": "{\"moduleId\":\"dsh-plugin-seasonal-accents\"}"
+    },
+    {
+      "name": "identity: name/inject/apply/STORAGE_KEY exported as expected",
+      "ok": true,
+      "detail": "{\"name\":\"dsh-plugin-seasonal-accents\",\"inject\":[\"slots\"],\"hasApply\":true,\"storageKey\":\"dsh.seasonalAccents\"}"
+    },
+    {
+      "name": "effects: 6 labelled dispose-returning effects registered",
+      "ok": true,
+      "detail": "[\"seasonal-accents: styles\",\"seasonal-accents: runtime\",\"seasonal-accents: locale\",\"seasonal-accents: locale boot sync\",\"seasonal-accents: settings section\",\"seasonal-accents: settings icon\"]"
+    },
+    {
+      "name": "slots: settings.section + settings.section.icon registered (id seasonal-accents, order 36, zh label)",
+      "ok": true,
+      "detail": "{\"exports\":{\"name\":\"dsh-plugin-seasonal-accents\",\"inject\":[\"slots\"],\"hasApply\":true,\"storageKey\":\"dsh.seasonalAccents\"},\"effectLabels\":[\"seasonal-accents: styles\",\"seasonal-accents: runtime\",\"seasonal-accents: locale\",\"seasonal-accents: locale boot sync\",\"seasonal-accents: settings section\",\"seasonal-accents: settings icon\"],\"slotNames\":[\"settings.section\",\"settings.section.icon\"],\"slotIds\":[\"seasonal-accents\",\"seasonal-accents\"],\"slotOrders\":[36,36],\"slotLabels\":[\"季节性点缀\",\"季节性点缀\"],\"injectionNames\":[\"settings.section\",\"settings.section.icon\"],\"localeListenerCount\":1}"
+    },
+    {
+      "name": "style: exactly one injected tag, refs=1, contains core+app CSS",
+      "ok": true,
+      "detail": "{\"count\":1,\"refs\":\"1\",\"len\":24649}"
+    },
+    {
+      "name": "mount: local .sa-host + composer canvas + SVG cap + hide button on fixture card",
+      "ok": true,
+      "detail": "{\"host\":1,\"composer\":1,\"viewport\":0,\"cap\":1,\"hide\":1,\"cls\":\"fixture-card sa-host\"}"
+    },
+    {
+      "name": "live resources while mounted: rAF, interval, observers, listeners all active",
+      "ok": true,
+      "detail": "{\"rafs\":1,\"intervals\":1,\"observers\":4,\"listeners\":7}"
+    },
+    {
+      "name": "resilience: host class sa-host restored after React rewrites className",
+      "ok": true,
+      "detail": "{\"cls\":\"fixture-card sa-host\",\"host\":1,\"canvas\":1}"
+    },
+    {
+      "name": "dispose A: no .sa-* nodes, style tag, host class or inline layout residue",
+      "ok": true,
+      "detail": "{\"saNodeCount\":0,\"saClasses\":[],\"styleCount\":0,\"styleRefs\":null,\"styleLen\":0,\"cardExists\":true,\"cardClass\":\"fixture-card\",\"cardStyle\":\"\",\"cardPosition\":\"static\",\"hostCount\":0,\"canvasCount\":0,\"composerCanvas\":0,\"viewportCanvas\":0,\"capCount\":0,\"hideCount\":0,\"activeRafs\":0,\"activeIntervals\":0,\"activeTimeouts\":0,\"connectedObservers\":0,\"liveListeners\":0,\"liveListenerKeys\":[],\"listenerAdds\":7,\"listenerRemoves\":7,\"loaded\":true,\"moduleId\":\"dsh-plugin-seasonal-accents\"}"
+    },
+    {
+      "name": "dispose A: both slot registrations + injections disposed, locale listener removed",
+      "ok": true,
+      "detail": "{\"slotDisposed\":[true,true],\"injectionsDisposed\":[true,true],\"localeListenersRemaining\":0,\"effectCount\":6}"
+    },
+    {
+      "name": "dispose A: zero rAF / interval / observer / event-listener leaks",
+      "ok": true,
+      "detail": "{\"rafs\":0,\"intervals\":0,\"observers\":0,\"listeners\":0,\"timeouts\":0,\"add\":7,\"remove\":7,\"keys\":[]}"
+    },
+    {
+      "name": "dispose A: typing after dispose creates no new animation frames or nodes",
+      "ok": true,
+      "detail": "{\"rafs\":0,\"nodes\":0}"
+    },
+    {
+      "name": "re-apply B: clean single style + single composer mount again",
+      "ok": true,
+      "detail": "{\"style\":1,\"refs\":\"1\",\"host\":1,\"canvas\":1,\"cls\":\"fixture-card sa-host\"}"
+    },
+    {
+      "name": "fallback: removing the Composer degrades to a fixed full-viewport canvas on body",
+      "ok": true,
+      "detail": "{\"composer\":0,\"viewport\":1,\"host\":0,\"cap\":1,\"hide\":1,\"rafs\":1}"
+    },
+    {
+      "name": "fallback: viewport canvas is fixed, click-through and attached to body",
+      "ok": true,
+      "detail": "{\"position\":\"fixed\",\"pointerEvents\":\"none\",\"parent\":\"BODY\",\"hidden\":false}"
+    },
+    {
+      "name": "dispose B: viewport fallback fully removed, zero residue and zero leaks",
+      "ok": true,
+      "detail": "{\"saNodeCount\":0,\"saClasses\":[],\"styleCount\":0,\"styleRefs\":null,\"styleLen\":0,\"cardExists\":false,\"cardClass\":null,\"cardStyle\":null,\"cardPosition\":null,\"hostCount\":0,\"canvasCount\":0,\"composerCanvas\":0,\"viewportCanvas\":0,\"capCount\":0,\"hideCount\":0,\"activeRafs\":0,\"activeIntervals\":0,\"activeTimeouts\":0,\"connectedObservers\":0,\"liveListeners\":0,\"liveListenerKeys\":[],\"listenerAdds\":19,\"listenerRemoves\":19,\"loaded\":true,\"moduleId\":\"dsh-plugin-seasonal-accents\"}"
+    },
+    {
+      "name": "dispose B: slot registrations, injections and locale listener all released",
+      "ok": true,
+      "detail": "{\"slotDisposed\":[true,true],\"injectionsDisposed\":[true,true],\"localeListenersRemaining\":0,\"effectCount\":6}"
+    },
+    {
+      "name": "no page errors or console errors in the real-DOM lifecycle run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pageErrors": []
+}

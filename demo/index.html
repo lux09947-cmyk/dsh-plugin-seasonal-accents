@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Seasonal Accents · 季节点缀实验室</title>
+  <link rel="stylesheet" href="../dist/seasonal-accents.css">
+  <style>
+    /* Demo-only styling. Every class lives under the .sa-demo- namespace. */
+    .sa-demo-body {
+      --sa-demo-bg: #f3efe6;
+      --sa-demo-bg-image:
+        radial-gradient(1100px 620px at 6% -8%, rgba(211, 190, 255, 0.58), transparent 62%),
+        radial-gradient(920px 560px at 96% 2%, rgba(255, 205, 190, 0.58), transparent 60%),
+        radial-gradient(900px 640px at 52% 112%, rgba(184, 226, 209, 0.46), transparent 64%);
+      --sa-demo-surface: rgba(255, 253, 248, 0.72);
+      --sa-demo-surface-strong: rgba(255, 253, 248, 0.92);
+      --sa-demo-surface-solid: #fffdf8;
+      --sa-demo-surface-soft: rgba(34, 29, 49, 0.048);
+      --sa-demo-ink: #211b34;
+      --sa-demo-muted: #6d6680;
+      --sa-demo-faint: #8f87a1;
+      --sa-demo-border: rgba(32, 25, 56, 0.10);
+      --sa-demo-border-strong: rgba(32, 25, 56, 0.18);
+      --sa-demo-accent: #5b4bd8;
+      --sa-demo-accent-soft: rgba(91, 75, 216, 0.10);
+      --sa-demo-title-mid: #7c57e8;
+      --sa-demo-title-warm: #c36a43;
+      --sa-demo-good: #1f8a63;
+      --sa-demo-good-soft: rgba(31, 138, 99, 0.16);
+      --sa-demo-focus: #5b4bd8;
+      --sa-demo-track: rgba(33, 27, 54, 0.13);
+      --sa-demo-toggle-on: #5d4ce0;
+      --sa-demo-shadow: 0 30px 80px rgba(63, 45, 102, 0.15), 0 2px 6px rgba(63, 45, 102, 0.06);
+      --sa-demo-shadow-soft: 0 12px 34px rgba(63, 45, 102, 0.09);
+      --sa-demo-composer: #fffefb;
+      --sa-demo-composer-solid: #fffefb;
+      --sa-demo-composer-ink: #241d38;
+      --sa-demo-composer-muted: #817a94;
+      --sa-demo-composer-border: rgba(42, 32, 70, 0.10);
+      --sa-demo-viewport-bg: rgba(255, 253, 248, 0.46);
+      --sa-demo-chip-ink: #fff;
+      color-scheme: light;
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--sa-demo-ink);
+      background-color: var(--sa-demo-bg);
+      background-image: var(--sa-demo-bg-image);
+      background-repeat: no-repeat;
+      background-size: cover;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .sa-demo-body[data-theme="dark"] {
+      --sa-demo-bg: #0c0b15;
+      --sa-demo-bg-image:
+        radial-gradient(1100px 620px at 4% -10%, rgba(99, 77, 224, 0.28), transparent 62%),
+        radial-gradient(920px 560px at 98% 0%, rgba(190, 88, 108, 0.18), transparent 60%),
+        radial-gradient(900px 640px at 52% 114%, rgba(30, 120, 110, 0.20), transparent 64%);
+      --sa-demo-surface: rgba(23, 21, 37, 0.72);
+      --sa-demo-surface-strong: rgba(28, 26, 45, 0.92);
+      --sa-demo-surface-solid: #171524;
+      --sa-demo-surface-soft: rgba(255, 255, 255, 0.055);
+      --sa-demo-ink: #f4f0ff;
+      --sa-demo-muted: #a9a2be;
+      --sa-demo-faint: #837c99;
+      --sa-demo-border: rgba(255, 255, 255, 0.10);
+      --sa-demo-border-strong: rgba(255, 255, 255, 0.20);
+      --sa-demo-accent: #b9adff;
+      --sa-demo-accent-soft: rgba(185, 173, 255, 0.14);
+      --sa-demo-title-mid: #c8adff;
+      --sa-demo-title-warm: #ffc79f;
+      --sa-demo-good: #6fe0b0;
+      --sa-demo-good-soft: rgba(111, 224, 176, 0.16);
+      --sa-demo-focus: #c9beff;
+      --sa-demo-track: rgba(255, 255, 255, 0.15);
+      --sa-demo-toggle-on: #7b68f0;
+      --sa-demo-shadow: 0 34px 90px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.30);
+      --sa-demo-shadow-soft: 0 14px 38px rgba(0, 0, 0, 0.28);
+      --sa-demo-composer: #1a1829;
+      --sa-demo-composer-solid: #1a1829;
+      --sa-demo-composer-ink: #f4f0ff;
+      --sa-demo-composer-muted: #9c94b3;
+      --sa-demo-composer-border: rgba(255, 255, 255, 0.10);
+      --sa-demo-viewport-bg: rgba(23, 21, 37, 0.50);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .sa-demo-body:not([data-theme="light"]) {
+        --sa-demo-bg: #0c0b15;
+        --sa-demo-bg-image:
+          radial-gradient(1100px 620px at 4% -10%, rgba(99, 77, 224, 0.28), transparent 62%),
+          radial-gradient(920px 560px at 98% 0%, rgba(190, 88, 108, 0.18), transparent 60%),
+          radial-gradient(900px 640px at 52% 114%, rgba(30, 120, 110, 0.20), transparent 64%);
+        --sa-demo-surface: rgba(23, 21, 37, 0.72);
+        --sa-demo-surface-strong: rgba(28, 26, 45, 0.92);
+        --sa-demo-surface-solid: #171524;
+        --sa-demo-surface-soft: rgba(255, 255, 255, 0.055);
+        --sa-demo-ink: #f4f0ff;
+        --sa-demo-muted: #a9a2be;
+        --sa-demo-faint: #837c99;
+        --sa-demo-border: rgba(255, 255, 255, 0.10);
+        --sa-demo-border-strong: rgba(255, 255, 255, 0.20);
+        --sa-demo-accent: #b9adff;
+        --sa-demo-accent-soft: rgba(185, 173, 255, 0.14);
+        --sa-demo-title-mid: #c8adff;
+        --sa-demo-title-warm: #ffc79f;
+        --sa-demo-good: #6fe0b0;
+        --sa-demo-good-soft: rgba(111, 224, 176, 0.16);
+        --sa-demo-focus: #c9beff;
+        --sa-demo-track: rgba(255, 255, 255, 0.15);
+        --sa-demo-toggle-on: #7b68f0;
+        --sa-demo-shadow: 0 34px 90px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.30);
+        --sa-demo-shadow-soft: 0 14px 38px rgba(0, 0, 0, 0.28);
+        --sa-demo-composer: #1a1829;
+        --sa-demo-composer-solid: #1a1829;
+        --sa-demo-composer-ink: #f4f0ff;
+        --sa-demo-composer-muted: #9c94b3;
+        --sa-demo-composer-border: rgba(255, 255, 255, 0.10);
+        --sa-demo-viewport-bg: rgba(23, 21, 37, 0.50);
+        color-scheme: dark;
+      }
+    }
+
+    .sa-demo-body,
+    .sa-demo-body *,
+    .sa-demo-body *::before,
+    .sa-demo-body *::after {
+      box-sizing: border-box;
+    }
+
+    .sa-demo-body [hidden] {
+      display: none !important;
+    }
+
+    .sa-demo-shell {
+      width: min(1200px, calc(100% - 56px));
+      margin-inline: auto;
+      padding: 44px 0 30px;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Hero header                                                        */
+    /* ------------------------------------------------------------------ */
+
+    .sa-demo-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .sa-demo-heading {
+      min-width: 0;
+      max-width: 760px;
+    }
+
+    .sa-demo-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0;
+      color: var(--sa-demo-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.4;
+    }
+
+    .sa-demo-kicker-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      background: var(--sa-demo-ink);
+      color: var(--sa-demo-bg);
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .sa-demo-kicker-sep {
+      color: var(--sa-demo-faint);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .sa-demo-title {
+      margin: 16px 0 0;
+      color: var(--sa-demo-ink);
+      font-size: clamp(36px, 4.6vw, 60px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .sa-demo-title-em {
+      display: block;
+      padding-bottom: 0.06em;
+      padding-right: 0.08em;
+      width: fit-content;
+      max-width: 100%;
+      font-family: Georgia, "Times New Roman", "Songti SC", "STZhongsong", serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--sa-demo-accent);
+      background: linear-gradient(100deg, var(--sa-demo-accent) 0%, var(--sa-demo-title-mid) 46%, var(--sa-demo-title-warm) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sa-demo-lead {
+      max-width: 610px;
+      margin: 18px 0 0;
+      color: var(--sa-demo-muted);
+      font-size: 14.5px;
+      line-height: 1.85;
+      text-wrap: balance;
+    }
+
+    .sa-demo-header-meta {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    .sa-demo-date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-surface);
+      color: var(--sa-demo-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: var(--sa-demo-shadow-soft);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      white-space: nowrap;
+    }
+
+    .sa-demo-live-dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sa-demo-good);
+      box-shadow: 0 0 0 4px var(--sa-demo-good-soft);
+      animation: sa-demo-pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes sa-demo-pulse {
+      0%, 100% { box-shadow: 0 0 0 3px var(--sa-demo-good-soft); }
+      50% { box-shadow: 0 0 0 6px transparent; }
+    }
+
+    .sa-demo-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .sa-demo-meta-tag {
+      padding: 4px 10px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-surface-soft);
+      color: var(--sa-demo-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Workbench layout                                                   */
+    /* ------------------------------------------------------------------ */
+
+    .sa-demo-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sa-demo-stage-column {
+      min-width: 0;
+    }
+
+    .sa-demo-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sa-demo-scene-switch {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-surface);
+      box-shadow: 0 4px 18px rgba(40, 25, 80, 0.05);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .sa-demo-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--sa-demo-muted);
+      padding: 8px 16px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sa-demo-tab:hover {
+      color: var(--sa-demo-ink);
+    }
+
+    .sa-demo-tab.sa-demo-is-active {
+      background: var(--sa-demo-ink);
+      color: var(--sa-demo-bg);
+    }
+
+    .sa-demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sa-demo-ghost {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-surface);
+      color: var(--sa-demo-ink);
+      padding: 8px 15px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(40, 25, 80, 0.05);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sa-demo-ghost:hover {
+      transform: translateY(-1px);
+      background: var(--sa-demo-surface-strong);
+      border-color: var(--sa-demo-border-strong);
+    }
+
+    .sa-demo-ghost:active {
+      transform: translateY(0);
+    }
+
+    .sa-demo-stage-card {
+      padding: 18px 20px 20px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 28px;
+      background: var(--sa-demo-surface);
+      box-shadow: var(--sa-demo-shadow-soft);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+    }
+
+    .sa-demo-stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 4px 14px;
+    }
+
+    .sa-demo-stage-label {
+      color: var(--sa-demo-faint);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+    }
+
+    .sa-demo-stage-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--sa-demo-muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .sa-demo-stage-tip::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sa-demo-accent);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Composer preview                                                   */
+    /* ------------------------------------------------------------------ */
+
+    .sa-demo-composer {
+      position: relative;
+      padding: 30px 28px 20px;
+      border: 1px solid var(--sa-demo-composer-border);
+      border-radius: 28px;
+      background: var(--sa-demo-composer);
+      box-shadow: var(--sa-demo-shadow);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.35s ease;
+    }
+
+    .sa-demo-composer:focus-within {
+      border-color: var(--sa-demo-accent);
+      box-shadow: 0 0 0 4px var(--sa-demo-accent-soft), var(--sa-demo-shadow);
+    }
+
+    .sa-demo-composer > .sa-canvas {
+      border-radius: 27px;
+    }
+
+    .sa-demo-composer-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 2px 4px 14px;
+    }
+
+    .sa-demo-avatar {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #6350e9 0%, #9b5bea 52%, #ff9a7c 100%);
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 18px rgba(88, 64, 200, 0.26);
+    }
+
+    .sa-demo-composer-title {
+      margin: 0 0 2px;
+      color: var(--sa-demo-composer-ink);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+    }
+
+    .sa-demo-composer-sub {
+      margin: 0;
+      color: var(--sa-demo-composer-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .sa-demo-input {
+      display: block;
+      width: 100%;
+      min-height: 112px;
+      margin: 0;
+      padding: 4px 4px 12px;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--sa-demo-composer-ink);
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.78;
+      caret-color: var(--sa-demo-accent);
+    }
+
+    .sa-demo-input::placeholder {
+      color: var(--sa-demo-composer-muted);
+      opacity: 0.78;
+    }
+
+    .sa-demo-composer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 4px 0;
+      border-top: 1px solid var(--sa-demo-border);
+    }
+
+    .sa-demo-composer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sa-demo-composer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-surface-soft);
+      color: var(--sa-demo-composer-muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .sa-demo-active-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--sa-demo-accent-soft);
+      color: var(--sa-demo-composer-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .sa-demo-active-tag::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sa-demo-accent);
+    }
+
+    .sa-demo-hint {
+      margin: 15px 6px 0;
+      color: var(--sa-demo-muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .sa-demo-hint strong {
+      color: var(--sa-demo-ink);
+      font-weight: 600;
+    }
+
+    .sa-demo-viewport-note {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 248px;
+      padding: 28px 26px;
+      border: 1px dashed var(--sa-demo-border-strong);
+      border-radius: 24px;
+      background: var(--sa-demo-viewport-bg);
+      text-align: center;
+    }
+
+    .sa-demo-viewport-ring {
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 20px;
+      border: 1px solid var(--sa-demo-border-strong);
+      border-radius: 50%;
+      background: var(--sa-demo-surface);
+      color: var(--sa-demo-accent);
+      font-size: 25px;
+      line-height: 1;
+      box-shadow: 0 0 0 9px var(--sa-demo-accent-soft), 0 0 0 10px var(--sa-demo-border);
+    }
+
+    .sa-demo-viewport-title {
+      margin: 0 0 8px;
+      color: var(--sa-demo-ink);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    .sa-demo-viewport-desc {
+      max-width: 420px;
+      margin: 0;
+      color: var(--sa-demo-muted);
+      font-size: 12.5px;
+      line-height: 1.85;
+    }
+
+    .sa-demo-readout {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sa-demo-readout-cell {
+      min-width: 0;
+      padding: 11px 14px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 16px;
+      background: var(--sa-demo-surface);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .sa-demo-readout-label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--sa-demo-faint);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+    }
+
+    .sa-demo-readout-value {
+      display: block;
+      overflow: hidden;
+      color: var(--sa-demo-ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Tuning panel                                                       */
+    /* ------------------------------------------------------------------ */
+
+    .sa-demo-panel {
+      min-width: 0;
+      padding: 22px 22px 20px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 28px;
+      background: var(--sa-demo-surface);
+      box-shadow: var(--sa-demo-shadow-soft);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+    }
+
+    .sa-demo-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sa-demo-panel-kicker {
+      margin: 0 0 3px;
+      color: var(--sa-demo-faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+    }
+
+    .sa-demo-panel-title {
+      margin: 0;
+      color: var(--sa-demo-ink);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .sa-demo-saved {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+      padding: 5px 10px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-surface-soft);
+      color: var(--sa-demo-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .sa-demo-saved-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sa-demo-good);
+    }
+
+    .sa-demo-saved.sa-demo-is-pulsing {
+      animation: sa-demo-saved-pulse 0.55s ease;
+    }
+
+    @keyframes sa-demo-saved-pulse {
+      0% { background: var(--sa-demo-good-soft); border-color: var(--sa-demo-good); }
+      100% { background: var(--sa-demo-surface-soft); border-color: var(--sa-demo-border); }
+    }
+
+    .sa-demo-field {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    .sa-demo-field + .sa-demo-field {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--sa-demo-border);
+    }
+
+    .sa-demo-field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sa-demo-field-title {
+      color: var(--sa-demo-ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    .sa-demo-field-note {
+      color: var(--sa-demo-faint);
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    .sa-demo-segment {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 14px;
+      background: var(--sa-demo-surface-soft);
+    }
+
+    .sa-demo-seg {
+      appearance: none;
+      min-width: 0;
+      padding: 8px 6px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--sa-demo-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .sa-demo-seg:hover {
+      color: var(--sa-demo-ink);
+    }
+
+    .sa-demo-seg.sa-demo-is-active {
+      background: var(--sa-demo-ink);
+      color: var(--sa-demo-bg);
+    }
+
+    .sa-demo-seasons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sa-demo-season {
+      --sa-demo-season-color: var(--sa-demo-accent);
+      --sa-demo-season-soft: var(--sa-demo-accent-soft);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 16px;
+      background: var(--sa-demo-surface-soft);
+      color: var(--sa-demo-ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sa-demo-season[data-season="spring"] {
+      --sa-demo-season-color: #cf5c86;
+      --sa-demo-season-soft: rgba(224, 92, 138, 0.13);
+    }
+
+    .sa-demo-season[data-season="summer"] {
+      --sa-demo-season-color: #b78215;
+      --sa-demo-season-soft: rgba(221, 162, 42, 0.15);
+    }
+
+    .sa-demo-season[data-season="autumn"] {
+      --sa-demo-season-color: #c96f36;
+      --sa-demo-season-soft: rgba(214, 112, 52, 0.14);
+    }
+
+    .sa-demo-season[data-season="winter"] {
+      --sa-demo-season-color: #6b90c2;
+      --sa-demo-season-soft: rgba(111, 147, 194, 0.15);
+    }
+
+    .sa-demo-season[data-season="osmanthus"] {
+      --sa-demo-season-color: #b3832a;
+      --sa-demo-season-soft: rgba(212, 158, 60, 0.15);
+    }
+
+    .sa-demo-season:hover {
+      transform: translateY(-1px);
+      border-color: var(--sa-demo-border-strong);
+      background: var(--sa-demo-surface);
+    }
+
+    .sa-demo-season.sa-demo-is-active {
+      border-color: var(--sa-demo-season-color);
+      background: var(--sa-demo-season-soft);
+      box-shadow: inset 0 0 0 1px var(--sa-demo-season-color);
+    }
+
+    .sa-demo-season--wide {
+      grid-column: 1 / -1;
+    }
+
+    .sa-demo-season-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--sa-demo-season-soft);
+      color: var(--sa-demo-season-color);
+    }
+
+    .sa-demo-season-icon svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+    }
+
+    .sa-demo-season-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    .sa-demo-season-name {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      color: var(--sa-demo-ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .sa-demo-season-meta {
+      display: block;
+      margin-top: 2px;
+      overflow: hidden;
+      color: var(--sa-demo-muted);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sa-demo-season-badge {
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--sa-demo-season-soft);
+      color: var(--sa-demo-season-color);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.5;
+    }
+
+    .sa-demo-density-out {
+      color: var(--sa-demo-accent);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+
+    .sa-demo-range {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      accent-color: var(--sa-demo-toggle-on);
+      cursor: pointer;
+    }
+
+    .sa-demo-range::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sa-demo-toggle-on) 0%, var(--sa-demo-toggle-on) var(--sa-demo-range-pct, 60%), var(--sa-demo-track) var(--sa-demo-range-pct, 60%), var(--sa-demo-track) 100%);
+    }
+
+    .sa-demo-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6px;
+      border: 2px solid var(--sa-demo-toggle-on);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 7px rgba(18, 12, 40, 0.24);
+      cursor: grab;
+    }
+
+    .sa-demo-range::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sa-demo-track);
+    }
+
+    .sa-demo-range::-moz-range-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sa-demo-toggle-on);
+    }
+
+    .sa-demo-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--sa-demo-toggle-on);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 7px rgba(18, 12, 40, 0.24);
+      cursor: grab;
+    }
+
+    .sa-demo-range-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1px;
+      color: var(--sa-demo-faint);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .sa-demo-switch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sa-demo-switch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .sa-demo-switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sa-demo-track {
+      position: relative;
+      flex: none;
+      width: 38px;
+      height: 22px;
+      border: 1px solid var(--sa-demo-border);
+      border-radius: 999px;
+      background: var(--sa-demo-track);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sa-demo-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--sa-demo-surface-solid);
+      box-shadow: 0 1px 4px rgba(10, 8, 24, 0.26);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sa-demo-switch input:checked + .sa-demo-track {
+      border-color: var(--sa-demo-toggle-on);
+      background: var(--sa-demo-toggle-on);
+    }
+
+    .sa-demo-switch input:checked + .sa-demo-track::after {
+      background: #fff;
+      transform: translateX(16px);
+    }
+
+    .sa-demo-switch input:focus-visible + .sa-demo-track {
+      outline: 2px solid var(--sa-demo-focus);
+      outline-offset: 2px;
+    }
+
+    .sa-demo-switch-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.4;
+    }
+
+    .sa-demo-switch-title {
+      color: var(--sa-demo-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .sa-demo-switch-desc {
+      margin-top: 1px;
+      color: var(--sa-demo-muted);
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    .sa-demo-text-btn {
+      appearance: none;
+      padding: 2px 5px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--sa-demo-muted);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .sa-demo-text-btn:hover {
+      background: var(--sa-demo-surface-soft);
+      color: var(--sa-demo-ink);
+    }
+
+    .sa-demo-log {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 138px;
+      margin: 0;
+      padding: 0 4px 0 0;
+      overflow-y: auto;
+      list-style: none;
+      scrollbar-color: var(--sa-demo-border-strong) transparent;
+      scrollbar-width: thin;
+    }
+
+    .sa-demo-log-item {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: baseline;
+      gap: 7px;
+      color: var(--sa-demo-ink);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .sa-demo-log-time {
+      color: var(--sa-demo-faint);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sa-demo-log-kind {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: var(--sa-demo-surface-soft);
+      color: var(--sa-demo-muted);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+
+    .sa-demo-log-item[data-kind="config"] .sa-demo-log-kind {
+      background: var(--sa-demo-accent-soft);
+      color: var(--sa-demo-accent);
+    }
+
+    .sa-demo-log-item[data-kind="burst"] .sa-demo-log-kind {
+      background: rgba(214, 142, 52, 0.14);
+      color: #a76c16;
+    }
+
+    .sa-demo-body[data-theme="dark"] .sa-demo-log-item[data-kind="burst"] .sa-demo-log-kind {
+      color: #f2c98a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .sa-demo-body:not([data-theme="light"]) .sa-demo-log-item[data-kind="burst"] .sa-demo-log-kind {
+        color: #f2c98a;
+      }
+    }
+
+    .sa-demo-log-item[data-kind="scene"] .sa-demo-log-kind,
+    .sa-demo-log-item[data-kind="reset"] .sa-demo-log-kind {
+      background: rgba(31, 138, 99, 0.13);
+      color: #1c7a5a;
+    }
+
+    .sa-demo-body[data-theme="dark"] .sa-demo-log-item[data-kind="scene"] .sa-demo-log-kind,
+    .sa-demo-body[data-theme="dark"] .sa-demo-log-item[data-kind="reset"] .sa-demo-log-kind {
+      color: #7fe6bc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .sa-demo-body:not([data-theme="light"]) .sa-demo-log-item[data-kind="scene"] .sa-demo-log-kind,
+      .sa-demo-body:not([data-theme="light"]) .sa-demo-log-item[data-kind="reset"] .sa-demo-log-kind {
+        color: #7fe6bc;
+      }
+    }
+
+    .sa-demo-log-msg {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sa-demo-log-empty {
+      padding: 2px 0;
+      color: var(--sa-demo-muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Footer + feedback                                                  */
+    /* ------------------------------------------------------------------ */
+
+    .sa-demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 28px;
+      color: var(--sa-demo-faint);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .sa-demo-footer-link {
+      color: var(--sa-demo-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--sa-demo-border-strong);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sa-demo-footer-link:hover {
+      color: var(--sa-demo-ink);
+      border-color: var(--sa-demo-ink);
+    }
+
+    .sa-demo-fatal {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border: 1px solid #d48a8a;
+      border-radius: 16px;
+      background: rgba(212, 138, 138, 0.14);
+      color: var(--sa-demo-ink);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .sa-demo-body button:focus-visible,
+    .sa-demo-body a:focus-visible,
+    .sa-demo-body .sa-demo-range:focus-visible {
+      outline: 2px solid var(--sa-demo-focus);
+      outline-offset: 2px;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Responsive                                                         */
+    /* ------------------------------------------------------------------ */
+
+    @media (max-width: 1040px) {
+      .sa-demo-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sa-demo-header {
+        align-items: flex-start;
+      }
+
+      .sa-demo-header-meta {
+        padding-top: 26px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sa-demo-shell {
+        width: min(100% - 28px, 1200px);
+        padding: 28px 0 22px;
+      }
+
+      .sa-demo-header {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .sa-demo-header-meta {
+        align-items: flex-start;
+        padding: 0;
+      }
+
+      .sa-demo-meta-tags {
+        justify-content: flex-start;
+      }
+
+      .sa-demo-lead {
+        font-size: 13.5px;
+        line-height: 1.8;
+      }
+
+      .sa-demo-toolbar {
+        align-items: stretch;
+      }
+
+      .sa-demo-scene-switch {
+        flex: 1 1 100%;
+      }
+
+      .sa-demo-tab {
+        flex: 1;
+        padding: 8px 10px;
+      }
+
+      .sa-demo-actions {
+        flex: 1 1 100%;
+      }
+
+      .sa-demo-ghost {
+        flex: 1;
+      }
+
+      .sa-demo-stage-card,
+      .sa-demo-panel {
+        padding: 16px 14px;
+        border-radius: 22px;
+      }
+
+      .sa-demo-composer {
+        padding: 27px 18px 16px;
+        border-radius: 22px;
+      }
+
+      .sa-demo-composer > .sa-canvas {
+        border-radius: 21px;
+      }
+
+      .sa-demo-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sa-demo-season {
+        padding: 9px 8px;
+        gap: 8px;
+      }
+
+      .sa-demo-season-icon {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .sa-demo-seasons {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sa-demo-title {
+        font-size: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sa-demo-body,
+      .sa-demo-body *,
+      .sa-demo-body *::before,
+      .sa-demo-body *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .sa-demo-live-dot {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="sa-demo-body">
+  <div class="sa-demo-shell">
+    <header class="sa-demo-header">
+      <div class="sa-demo-heading">
+        <p class="sa-demo-kicker">
+          <span class="sa-demo-kicker-mark" aria-hidden="true">✦</span>
+          <span>Seasonal Accents</span>
+          <span class="sa-demo-kicker-sep">/</span>
+          <span>季节点缀实验室</span>
+        </p>
+        <h1 class="sa-demo-title">
+          让每一次敲击，
+          <span class="sa-demo-title-em">落成一场季节。</span>
+        </h1>
+        <p class="sa-demo-lead">
+          四时流转的 Canvas 粒子、输入框上缘的细笔装饰，还有打字时簌簌抖落的小惊喜。
+          纯前端实现，零运行时依赖，并且可以按你的心情重新调色。
+        </p>
+      </div>
+      <div class="sa-demo-header-meta">
+        <div class="sa-demo-date-chip">
+          <span class="sa-demo-live-dot" aria-hidden="true"></span>
+          <span id="today-label">今天</span>
+        </div>
+        <div class="sa-demo-meta-tags" aria-label="技术特性">
+          <span class="sa-demo-meta-tag">Canvas 2D</span>
+          <span class="sa-demo-meta-tag">SVG Edge</span>
+          <span class="sa-demo-meta-tag">Zero deps</span>
+        </div>
+      </div>
+    </header>
+
+    <noscript>
+      <p class="sa-demo-fatal">此演示需要启用 JavaScript 才能加载季节点缀。</p>
+    </noscript>
+
+    <main class="sa-demo-main">
+      <section class="sa-demo-stage-column" aria-label="交互演示舞台">
+        <div class="sa-demo-toolbar">
+          <div class="sa-demo-scene-switch" role="group" aria-label="演示场景">
+            <button type="button" class="sa-demo-tab sa-demo-is-active" data-scene="composer" aria-pressed="true">输入框局部</button>
+            <button type="button" class="sa-demo-tab" data-scene="viewport" aria-pressed="false">全屏视口</button>
+          </div>
+          <div class="sa-demo-actions">
+            <button type="button" class="sa-demo-ghost" id="burst-btn" title="立即触发一次重力抖落（受 120ms 节流与 60 粒上限保护）">
+              <span aria-hidden="true">✦</span> 手动抖落
+            </button>
+            <button type="button" class="sa-demo-ghost" id="reset-btn" title="清除演示专用 localStorage 并恢复默认配置">
+              <span aria-hidden="true">↺</span> 恢复默认
+            </button>
+          </div>
+        </div>
+
+        <div class="sa-demo-stage-card">
+          <div class="sa-demo-stage-head">
+            <span class="sa-demo-stage-label">INTERACTIVE COMPOSER</span>
+            <span class="sa-demo-stage-tip">悬停输入框，右上角出现快捷隐藏</span>
+          </div>
+
+          <div class="sa-demo-composer" id="composer">
+            <div class="sa-demo-composer-head">
+              <span class="sa-demo-avatar" aria-hidden="true">S</span>
+              <div>
+                <p class="sa-demo-composer-title">给 DeepSeek 发消息…</p>
+                <p class="sa-demo-composer-sub">在下面输入文字，看季节从输入框边缘开始流动。</p>
+              </div>
+            </div>
+            <textarea
+              class="sa-demo-input"
+              id="composer-input"
+              rows="4"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="例如：十二月了，想把今年最后一场雪写进信里…"
+              aria-label="演示输入框，输入文字会触发季节粒子抖落"
+            ></textarea>
+            <div class="sa-demo-composer-foot">
+              <div class="sa-demo-composer-pills">
+                <span class="sa-demo-composer-pill">⌘ K 灵感</span>
+                <span class="sa-demo-composer-pill">深度思考</span>
+              </div>
+              <span class="sa-demo-active-tag" id="active-tag" aria-live="polite">正在加载季节点缀…</span>
+            </div>
+          </div>
+
+          <div class="sa-demo-viewport-note" id="viewport-note" hidden>
+            <div class="sa-demo-viewport-ring" aria-hidden="true">✧</div>
+            <h2 class="sa-demo-viewport-title">全屏视口模式已开启</h2>
+            <p class="sa-demo-viewport-desc">
+              粒子画布已 fixed 覆盖整个视口，并保持 pointer-events: none，不会拦截下方的按钮与滑块。
+              右上角悬浮着「隐藏点缀」按钮；调整右侧调音台，四个季节与密度都会实时生效。
+            </p>
+          </div>
+
+          <p class="sa-demo-hint" id="stage-hint">
+            试试把鼠标悬停在输入框上：右上角会出现「隐藏点缀」。也试试连续打字 —— 每次抖落至少间隔 <strong>120 ms</strong>，瞬时最多 <strong>60 粒</strong>。
+          </p>
+        </div>
+
+        <div class="sa-demo-readout" aria-label="当前运行状态">
+          <div class="sa-demo-readout-cell">
+            <span class="sa-demo-readout-label">当前季节</span>
+            <strong class="sa-demo-readout-value" id="readout-season">—</strong>
+          </div>
+          <div class="sa-demo-readout-cell">
+            <span class="sa-demo-readout-label">运行模式</span>
+            <strong class="sa-demo-readout-value" id="readout-mode">—</strong>
+          </div>
+          <div class="sa-demo-readout-cell">
+            <span class="sa-demo-readout-label">画布布局</span>
+            <strong class="sa-demo-readout-value" id="readout-layout">—</strong>
+          </div>
+          <div class="sa-demo-readout-cell">
+            <span class="sa-demo-readout-label">环境粒子</span>
+            <strong class="sa-demo-readout-value" id="readout-count">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sa-demo-panel" aria-label="点缀调音台">
+        <div class="sa-demo-panel-head">
+          <div>
+            <p class="sa-demo-panel-kicker">TUNING DESK</p>
+            <h2 class="sa-demo-panel-title">点缀调音台</h2>
+          </div>
+          <span class="sa-demo-saved" id="saved-indicator" title="演示使用独立的 localStorage 键 dsh.seasonalAccents.demo，不会写入宿主的默认键">
+            <span class="sa-demo-saved-dot" aria-hidden="true"></span>自动保存
+          </span>
+        </div>
+
+        <div class="sa-demo-field">
+          <div class="sa-demo-field-head">
+            <span class="sa-demo-field-title">显示模式</span>
+            <span class="sa-demo-field-note">点季节会自动切到手动</span>
+          </div>
+          <div class="sa-demo-segment" id="mode-group" role="group" aria-label="显示模式">
+            <button type="button" class="sa-demo-seg sa-demo-is-active" data-mode="auto" aria-pressed="true">自动 · 按日期</button>
+            <button type="button" class="sa-demo-seg" data-mode="manual" aria-pressed="false">手动指定</button>
+            <button type="button" class="sa-demo-seg" data-mode="off" aria-pressed="false">关闭</button>
+          </div>
+        </div>
+
+        <div class="sa-demo-field">
+          <div class="sa-demo-field-head">
+            <span class="sa-demo-field-title">季节预设</span>
+            <span class="sa-demo-field-note">四季 + 1 个自定义示例</span>
+          </div>
+          <div class="sa-demo-seasons" id="season-group" role="group" aria-label="季节预设">
+            <button type="button" class="sa-demo-season" data-season="spring" aria-pressed="false">
+              <span class="sa-demo-season-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.6c2.4 0 4 2 4 4.2 0 1.2-.5 2.2-1.3 2.9 1.1-.7 2.4-.9 3.7-.5 2.1.6 3.2 2.8 2.6 4.7-.6 2-2.7 3.1-4.7 2.5-1-.3-1.9-.9-2.5-1.8.4 1.2.3 2.5-.4 3.6-1.1 1.7-3.4 2.1-5 1-1.6-1.1-2-3.3-.9-4.9.6-.9 1.6-1.5 2.6-1.6-1.2-.3-2.3-1.1-2.9-2.2C6.2 10 7 7.7 8.9 7c1.2-.4 2.4-.3 3.4.3-.5-.8-.8-1.7-.8-2.7 0-1.2.5-2 .5-2z" opacity="0.92"/>
+                  <circle cx="12" cy="12.2" r="1.7" fill="#fff" opacity="0.82"/>
+                </svg>
+              </span>
+              <span class="sa-demo-season-copy">
+                <span class="sa-demo-season-name">春樱</span>
+                <span class="sa-demo-season-meta">3/1 – 5/15 · 缓落斜飘</span>
+              </span>
+            </button>
+
+            <button type="button" class="sa-demo-season" data-season="summer" aria-pressed="false">
+              <span class="sa-demo-season-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>
+                  <circle cx="5.2" cy="7.2" r="1.5" fill="currentColor" stroke="none" opacity="0.65"/>
+                  <circle cx="18.4" cy="6.4" r="1.1" fill="currentColor" stroke="none" opacity="0.55"/>
+                  <circle cx="17.2" cy="17.6" r="1.8" fill="currentColor" stroke="none" opacity="0.72"/>
+                  <circle cx="6.8" cy="17.4" r="1.1" fill="currentColor" stroke="none" opacity="0.5"/>
+                  <path d="M12 3v2.2M12 18.8V21M3.2 12H5.2M18.8 12h2M6 5.8l1.4 1.4M16.6 16.8 18 18.2" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <span class="sa-demo-season-copy">
+                <span class="sa-demo-season-name">夏萤</span>
+                <span class="sa-demo-season-meta">6/1 – 8/31 · 呼吸漂浮</span>
+              </span>
+            </button>
+
+            <button type="button" class="sa-demo-season" data-season="autumn" aria-pressed="false">
+              <span class="sa-demo-season-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M19.4 3.6C12 4 6 7.6 5.2 13.7c-.4 2.3.7 4.6 2.9 5.5 2.3 1 4.7 0 5.9-2 1.6-2.7 1.8-6.2 5.4-13.6Z" fill="currentColor" fill-opacity="0.22" stroke-width="1.8"/>
+                  <path d="M4.2 20.4c2.6-4.2 5.4-7.7 9.4-11.3M9.4 15.2l-.4-3.2M12 12.2l3.4.2" stroke-width="1.7"/>
+                </svg>
+              </span>
+              <span class="sa-demo-season-copy">
+                <span class="sa-demo-season-name">秋叶</span>
+                <span class="sa-demo-season-meta">9/15 – 11/30 · 摇摆翻飞</span>
+              </span>
+            </button>
+
+            <button type="button" class="sa-demo-season" data-season="winter" aria-pressed="false">
+              <span class="sa-demo-season-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path d="M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7" stroke-width="1.8"/>
+                  <path d="m9.4 4.2 2.6 2.4 2.6-2.4M9.4 19.8l2.6-2.4 2.6 2.4M4.2 10.2l3.2.9-.9-3.2M19.8 13.8l-3.2-.9.9 3.2M4.2 13.8l3.2-.9-.9 3.2M19.8 10.2l-3.2.9.9-3.2" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <span class="sa-demo-season-copy">
+                <span class="sa-demo-season-name">冬雪</span>
+                <span class="sa-demo-season-meta">12/1 – 1/1 · 跨年窗口</span>
+              </span>
+            </button>
+
+            <button type="button" class="sa-demo-season sa-demo-season--wide" data-season="osmanthus" aria-pressed="false">
+              <span class="sa-demo-season-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="6.6" r="3.3" opacity="0.9"/>
+                  <circle cx="17.4" cy="12" r="3.3" opacity="0.76"/>
+                  <circle cx="12" cy="17.4" r="3.3" opacity="0.9"/>
+                  <circle cx="6.6" cy="12" r="3.3" opacity="0.76"/>
+                  <circle cx="12" cy="12" r="1.9" fill="#fff" opacity="0.86"/>
+                </svg>
+              </span>
+              <span class="sa-demo-season-copy">
+                <span class="sa-demo-season-name">金桂 <span class="sa-demo-season-badge">自定义预设</span></span>
+                <span class="sa-demo-season-meta">9/1 – 10/31 · 暖金色小花瓣，通过 customPresets 注入</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sa-demo-field">
+          <div class="sa-demo-field-head">
+            <span class="sa-demo-field-title">配色主题</span>
+            <span class="sa-demo-field-note">浅色 / 深色各有一套调色板</span>
+          </div>
+          <div class="sa-demo-segment" id="theme-group" role="group" aria-label="配色主题">
+            <button type="button" class="sa-demo-seg sa-demo-is-active" data-theme="auto" aria-pressed="true">跟随系统</button>
+            <button type="button" class="sa-demo-seg" data-theme="light" aria-pressed="false">浅色</button>
+            <button type="button" class="sa-demo-seg" data-theme="dark" aria-pressed="false">深色</button>
+          </div>
+        </div>
+
+        <div class="sa-demo-field">
+          <div class="sa-demo-field-head">
+            <label class="sa-demo-field-title" for="density-input">粒子密度</label>
+            <output class="sa-demo-density-out" id="density-out" for="density-input">1.00×</output>
+          </div>
+          <input class="sa-demo-range" id="density-input" type="range" min="0.25" max="1.5" step="0.05" value="1" aria-label="粒子密度倍率">
+          <div class="sa-demo-range-ticks" aria-hidden="true">
+            <span>0.25× 轻量</span>
+            <span>1.0× 默认</span>
+            <span>1.5× 丰沛</span>
+          </div>
+        </div>
+
+        <div class="sa-demo-field">
+          <div class="sa-demo-field-head">
+            <span class="sa-demo-field-title">互动开关</span>
+            <span class="sa-demo-field-note">点击后即时生效</span>
+          </div>
+          <div class="sa-demo-switch-list">
+            <label class="sa-demo-switch">
+              <input type="checkbox" id="opt-edge" data-config="composerEdge" checked>
+              <span class="sa-demo-track" aria-hidden="true"></span>
+              <span class="sa-demo-switch-copy">
+                <span class="sa-demo-switch-title">输入框顶部装饰</span>
+                <span class="sa-demo-switch-desc">SVG 手绘雪堆、樱藤、涟漪或枫叶边饰</span>
+              </span>
+            </label>
+            <label class="sa-demo-switch">
+              <input type="checkbox" id="opt-burst" data-config="typingBurst" checked>
+              <span class="sa-demo-track" aria-hidden="true"></span>
+              <span class="sa-demo-switch-copy">
+                <span class="sa-demo-switch-title">打字抖落互动</span>
+                <span class="sa-demo-switch-desc">输入或按键时触发重力小爆发，≥120ms 节流</span>
+              </span>
+            </label>
+            <label class="sa-demo-switch">
+              <input type="checkbox" id="opt-hide" data-config="showHideButton" checked>
+              <span class="sa-demo-track" aria-hidden="true"></span>
+              <span class="sa-demo-switch-copy">
+                <span class="sa-demo-switch-title">悬停快捷隐藏按钮</span>
+                <span class="sa-demo-switch-desc">悬停输入框时在右上角出现「隐藏点缀」</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="sa-demo-field">
+          <div class="sa-demo-field-head">
+            <span class="sa-demo-field-title">事件回放</span>
+            <button type="button" class="sa-demo-text-btn" id="clear-log-btn">清空日志</button>
+          </div>
+          <ol class="sa-demo-log" id="event-log" role="log" aria-live="polite" aria-label="演示事件日志"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="sa-demo-footer">
+      <span>seasonal-accents v0.1.0 · 零运行时依赖 · Canvas 2D + SVG + CSS · 所有模块类名均使用 .sa- 前缀</span>
+      <a class="sa-demo-footer-link" href="../README.md">接入指南 README</a>
+    </footer>
+  </div>
+
+  <script src="../dist/seasonal-accents.global.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SA = window.SeasonalAccents;
+      var STORAGE_KEY = 'dsh.seasonalAccents.demo';
+      var AMBIENT_CAP = 120;
+
+      var MODE_TEXT = { auto: '自动', manual: '手动', off: '关闭' };
+      var THEME_TEXT = { auto: '跟随系统', light: '浅色', dark: '深色' };
+      var SHAPE_TEXT = { petal: '花瓣', firefly: '萤火', leaf: '落叶', snow: '雪花' };
+      var LOG_KIND_TEXT = { config: '配置', scene: '场景', burst: '抖落', reset: '重置', info: '系统' };
+
+      var SEASONS = [
+        { id: 'spring', label: '春樱', shapeText: '花瓣' },
+        { id: 'summer', label: '夏萤', shapeText: '萤火' },
+        { id: 'autumn', label: '秋叶', shapeText: '落叶' },
+        { id: 'winter', label: '冬雪', shapeText: '雪花' },
+        { id: 'osmanthus', label: '金桂', shapeText: '花瓣' }
+      ];
+
+      // A custom season injected through `initialConfig.customPresets`.
+      // Unspecified physics fall back to the base preset for its `shape` (petal -> spring).
+      var CUSTOM_PRESETS = {
+        osmanthus: {
+          id: 'osmanthus',
+          label: '金桂',
+          shape: 'petal',
+          dateRanges: [{ startMonth: 9, startDay: 1, endMonth: 10, endDay: 31 }],
+          defaultCount: 32,
+          speedY: [18, 42],
+          driftX: [-22, 6],
+          size: [3.8, 7.4],
+          burstGravity: 140,
+          palettes: {
+            light: {
+              particles: ['#c98a0e', '#db9c1d', '#b97b06', '#e3ae3b', '#d09218'],
+              edgeFill: '#cf9419',
+              edgeGlow: 'rgba(207, 148, 25, 0.30)',
+              alphaRange: [0.68, 0.95]
+            },
+            dark: {
+              particles: ['#ffd97a', '#f7c75a', '#ffe5a3', '#efc04c'],
+              edgeFill: '#f1cd7a',
+              edgeGlow: 'rgba(241, 205, 122, 0.24)',
+              alphaRange: [0.52, 0.90]
+            }
+          }
+        }
+      };
+
+      var composerEl = document.getElementById('composer');
+      var inputEl = document.getElementById('composer-input');
+      var viewportNoteEl = document.getElementById('viewport-note');
+      var stageHintEl = document.getElementById('stage-hint');
+      var activeTagEl = document.getElementById('active-tag');
+      var readoutSeasonEl = document.getElementById('readout-season');
+      var readoutModeEl = document.getElementById('readout-mode');
+      var readoutLayoutEl = document.getElementById('readout-layout');
+      var readoutCountEl = document.getElementById('readout-count');
+      var densityInput = document.getElementById('density-input');
+      var densityOut = document.getElementById('density-out');
+      var logEl = document.getElementById('event-log');
+      var todayLabelEl = document.getElementById('today-label');
+      var savedEl = document.getElementById('saved-indicator');
+      var optionInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-config]'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('#mode-group [data-mode]'));
+      var themeButtons = Array.prototype.slice.call(document.querySelectorAll('#theme-group [data-theme]'));
+      var seasonButtons = Array.prototype.slice.call(document.querySelectorAll('#season-group [data-season]'));
+      var sceneTabs = Array.prototype.slice.call(document.querySelectorAll('[data-scene]'));
+      var motionMedia = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      var scene = 'composer';
+      var controller = null;
+      var lastConfig = null;
+      // Set in the capture phase so the diff log can tell the module's own
+      // "隐藏点缀" shortcut apart from the explicit mode = off button.
+      var shortcutHidePending = false;
+
+      function showFatal(message) {
+        var el = document.createElement('p');
+        el.className = 'sa-demo-fatal';
+        el.textContent = message;
+        var main = document.querySelector('.sa-demo-main');
+        if (main && main.parentNode) main.parentNode.insertBefore(el, main);
+      }
+
+      if (!SA || typeof SA.createSeasonalAccents !== 'function') {
+        showFatal('未能加载 seasonal-accents.global.js。请先在该目录运行 `npm run build`，或确认 dist 目录完整。');
+        return;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Helpers                                                            */
+      /* ------------------------------------------------------------------ */
+
+      function seasonLabel(id) {
+        for (var i = 0; i < SEASONS.length; i += 1) {
+          if (SEASONS[i].id === id) return SEASONS[i].label;
+        }
+        return String(id);
+      }
+
+      function sceneText() {
+        return scene === 'composer' ? '输入框局部' : '全屏视口';
+      }
+
+      function formatTime(date) {
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        return pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+      }
+
+      function pushLog(kind, message) {
+        var empty = logEl.querySelector('.sa-demo-log-empty');
+        if (empty) empty.remove();
+        var item = document.createElement('li');
+        item.className = 'sa-demo-log-item';
+        item.setAttribute('data-kind', kind);
+        var time = document.createElement('span');
+        time.className = 'sa-demo-log-time';
+        time.textContent = formatTime(new Date());
+        var tag = document.createElement('span');
+        tag.className = 'sa-demo-log-kind';
+        tag.textContent = LOG_KIND_TEXT[kind] || '记录';
+        var text = document.createElement('span');
+        text.className = 'sa-demo-log-msg';
+        text.textContent = message;
+        item.appendChild(time);
+        item.appendChild(tag);
+        item.appendChild(text);
+        logEl.insertBefore(item, logEl.firstChild);
+        while (logEl.children.length > 16) {
+          logEl.removeChild(logEl.lastChild);
+        }
+      }
+
+      function clearLog() {
+        while (logEl.firstChild) logEl.removeChild(logEl.firstChild);
+        var empty = document.createElement('li');
+        empty.className = 'sa-demo-log-empty';
+        empty.textContent = '日志已清空。调整右侧任意控件，新的记录会出现在这里。';
+        logEl.appendChild(empty);
+      }
+
+      function pulseSaved() {
+        savedEl.classList.remove('sa-demo-is-pulsing');
+        // Force a reflow so the short confirmation animation can replay.
+        void savedEl.offsetWidth;
+        savedEl.classList.add('sa-demo-is-pulsing');
+      }
+
+      function describeDiff(prev, next, byShortcut) {
+        var parts = [];
+        if (prev.mode !== next.mode) parts.push('模式 ' + MODE_TEXT[prev.mode] + ' → ' + MODE_TEXT[next.mode]);
+        if (prev.season !== next.season) parts.push('季节 ' + seasonLabel(prev.season) + ' → ' + seasonLabel(next.season));
+        if (prev.theme !== next.theme) parts.push('主题 ' + THEME_TEXT[prev.theme] + ' → ' + THEME_TEXT[next.theme]);
+        if (Math.abs(prev.density - next.density) > 1e-9) {
+          parts.push('密度 ' + prev.density.toFixed(2) + '× → ' + next.density.toFixed(2) + '×');
+        }
+        if (prev.composerEdge !== next.composerEdge) parts.push('顶部装饰 ' + (prev.composerEdge ? '开' : '关') + ' → ' + (next.composerEdge ? '开' : '关'));
+        if (prev.typingBurst !== next.typingBurst) parts.push('打字抖落 ' + (prev.typingBurst ? '开' : '关') + ' → ' + (next.typingBurst ? '开' : '关'));
+        if (prev.showHideButton !== next.showHideButton) parts.push('隐藏按钮 ' + (prev.showHideButton ? '开' : '关') + ' → ' + (next.showHideButton ? '开' : '关'));
+        if (parts.length === 0) return '';
+        var hiddenByShortcut = Boolean(byShortcut) && prev.mode !== 'off' && next.mode === 'off';
+        return (hiddenByShortcut ? '点击「隐藏点缀」· ' : '') + parts.join(' · ');
+      }
+
+      function applyPageTheme(theme) {
+        var current = document.body.getAttribute('data-theme');
+        if (theme === 'auto') {
+          if (current !== null) document.body.removeAttribute('data-theme');
+          return;
+        }
+        if (current !== theme) document.body.setAttribute('data-theme', theme);
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* UI rendering                                                       */
+      /* ------------------------------------------------------------------ */
+
+      function renderSceneTabs() {
+        sceneTabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-scene') === scene;
+          tab.classList.toggle('sa-demo-is-active', active);
+          tab.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function updateStatus(config) {
+        if (!controller) return;
+        var preset = controller.getActiveSeason();
+        var paused = Boolean(preset) && Boolean(motionMedia && motionMedia.matches);
+        var reduced = Boolean(motionMedia && motionMedia.matches);
+
+        if (!preset) {
+          if (config.mode === 'off') activeTagEl.textContent = '点缀已关闭';
+          else if (config.mode === 'auto') activeTagEl.textContent = '今日处于季节空窗期 · 可手动选择季节';
+          else activeTagEl.textContent = '未找到所选季节预设';
+        } else if (paused) {
+          activeTagEl.textContent = preset.label + ' · 已暂停（减少动态效果）';
+        } else {
+          activeTagEl.textContent = preset.label + ' · ' + (SHAPE_TEXT[preset.shape] || preset.shape) + (config.mode === 'auto' ? ' · 随日历' : ' · 手动');
+        }
+
+        readoutSeasonEl.textContent = preset ? preset.label : '—';
+        readoutModeEl.textContent = MODE_TEXT[config.mode] || config.mode;
+        readoutLayoutEl.textContent = sceneText();
+        if (preset && !paused) {
+          var count = Math.min(AMBIENT_CAP, Math.max(0, Math.round(preset.defaultCount * config.density)));
+          readoutCountEl.textContent = count + ' 粒';
+        } else {
+          readoutCountEl.textContent = '0 粒';
+        }
+
+        if (reduced) {
+          stageHintEl.innerHTML = '<strong>减少动态效果已开启：</strong>Canvas 粒子动画已暂停、打字抖落不会生成粒子，控件与配置仍然可以正常调整。';
+        } else if (scene === 'composer') {
+          stageHintEl.innerHTML = '试试把鼠标悬停在输入框上：右上角会出现「隐藏点缀」。也试试连续打字 —— 每次抖落至少间隔 <strong>120 ms</strong>，瞬时最多 <strong>60 粒</strong>。';
+        } else {
+          stageHintEl.innerHTML = '<strong>全屏视口：</strong>粒子画布 fixed 覆盖整个视口且 <strong>pointer-events: none</strong>，不会妨碍操作控件；右上角悬浮着「隐藏点缀」按钮。';
+        }
+      }
+
+      function renderFromConfig(config) {
+        if (!config || !controller) return;
+
+        modeButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-mode') === config.mode;
+          btn.classList.toggle('sa-demo-is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        themeButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-theme') === config.theme;
+          btn.classList.toggle('sa-demo-is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        var activePreset = controller.getActiveSeason();
+        var activeSeasonId = activePreset ? activePreset.id : null;
+        seasonButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-season') === activeSeasonId;
+          btn.classList.toggle('sa-demo-is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        densityInput.value = String(config.density);
+        var min = Number(densityInput.min);
+        var max = Number(densityInput.max);
+        var pct = Math.round(((config.density - min) / (max - min)) * 1000) / 10;
+        densityInput.style.setProperty('--sa-demo-range-pct', pct + '%');
+        densityOut.textContent = config.density.toFixed(2) + '×';
+
+        optionInputs.forEach(function (input) {
+          var key = input.getAttribute('data-config');
+          input.checked = Boolean(config[key]);
+        });
+
+        updateStatus(config);
+      }
+
+      function handleConfigChange(nextConfig) {
+        var prev = lastConfig;
+        var byShortcut = shortcutHidePending;
+        shortcutHidePending = false;
+        lastConfig = nextConfig;
+        applyPageTheme(nextConfig.theme);
+        renderFromConfig(nextConfig);
+        if (prev) {
+          var diff = describeDiff(prev, nextConfig, byShortcut);
+          if (diff) pushLog('config', diff);
+        }
+        pulseSaved();
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Controller lifecycle                                               */
+      /* ------------------------------------------------------------------ */
+
+      function refreshToday() {
+        try {
+          var formatter = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+          todayLabelEl.textContent = '今天 · ' + formatter.format(new Date());
+        } catch (err) {
+          todayLabelEl.textContent = '今天 · ' + new Date().toLocaleDateString();
+        }
+      }
+
+      function attachController() {
+        if (controller) {
+          controller.destroy();
+          controller = null;
+        }
+        var isComposer = scene === 'composer';
+        composerEl.hidden = !isComposer;
+        viewportNoteEl.hidden = isComposer;
+
+        var options = {
+          initialConfig: { storageKey: STORAGE_KEY, customPresets: CUSTOM_PRESETS },
+          onConfigChange: handleConfigChange
+        };
+        if (isComposer) {
+          options.composerEl = composerEl;
+          options.inputEl = inputEl;
+        }
+        controller = SA.createSeasonalAccents(options);
+        lastConfig = controller.getConfig();
+        applyPageTheme(lastConfig.theme);
+        renderFromConfig(lastConfig);
+      }
+
+      function describeCurrent() {
+        if (!controller) return '';
+        var preset = controller.getActiveSeason();
+        if (preset) return preset.label + ' · ' + (SHAPE_TEXT[preset.shape] || preset.shape);
+        if (lastConfig.mode === 'off') return '点缀已关闭';
+        if (lastConfig.mode === 'auto') return '今日处于季节空窗期';
+        return '未找到所选季节预设';
+      }
+
+      function setScene(nextScene) {
+        if (nextScene !== 'composer' && nextScene !== 'viewport') return;
+        if (nextScene === scene) return;
+        scene = nextScene;
+        renderSceneTabs();
+        attachController();
+        pushLog('scene', '切换演示场景 → ' + sceneText() + ' · ' + describeCurrent());
+      }
+
+      function resetDemo() {
+        var cleared = true;
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          cleared = false;
+        }
+        attachController();
+        pushLog('reset', cleared ? '已清除演示存储并恢复默认配置' : '当前环境不可用 localStorage，已恢复内存默认配置');
+      }
+
+      function triggerManualBurst() {
+        if (!controller) return;
+        var preset = controller.getActiveSeason();
+        if (motionMedia && motionMedia.matches) {
+          pushLog('burst', '未触发：系统已开启减少动态效果');
+          return;
+        }
+        if (!preset) {
+          pushLog('burst', '未触发：当前没有生效的季节（已关闭或处于空窗期）');
+          return;
+        }
+        controller.triggerBurst(undefined, 18);
+        pushLog('burst', '手动抖落 · ' + preset.label + ' · 尝试生成至多 18 粒（120ms 内重复点击会被节流）');
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Wiring                                                             */
+      /* ------------------------------------------------------------------ */
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (controller) controller.setMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      seasonButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (controller) controller.setSeason(btn.getAttribute('data-season'));
+        });
+      });
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextTheme = btn.getAttribute('data-theme');
+          applyPageTheme(nextTheme);
+          if (controller) controller.updateConfig({ theme: nextTheme });
+        });
+      });
+
+      densityInput.addEventListener('input', function () {
+        var value = Number.parseFloat(densityInput.value);
+        if (controller && Number.isFinite(value)) controller.updateConfig({ density: value });
+      });
+
+      optionInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+          var patch = {};
+          patch[input.getAttribute('data-config')] = input.checked;
+          if (controller) controller.updateConfig(patch);
+        });
+      });
+
+      sceneTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setScene(tab.getAttribute('data-scene'));
+        });
+      });
+
+      document.getElementById('burst-btn').addEventListener('click', triggerManualBurst);
+      document.getElementById('reset-btn').addEventListener('click', resetDemo);
+      document.getElementById('clear-log-btn').addEventListener('click', clearLog);
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        var hideBtn = target.closest('.sa-hide-btn');
+        if (hideBtn && !hideBtn.hidden) shortcutHidePending = true;
+      }, true);
+
+      if (motionMedia) {
+        var onMotionChange = function () {
+          if (lastConfig) renderFromConfig(lastConfig);
+          pushLog('info', motionMedia.matches ? '系统开启减少动态效果，Canvas 粒子已暂停' : '系统关闭减少动态效果，粒子恢复运行');
+        };
+        if (typeof motionMedia.addEventListener === 'function') motionMedia.addEventListener('change', onMotionChange);
+        else if (typeof motionMedia.addListener === 'function') motionMedia.addListener(onMotionChange);
+      }
+
+      refreshToday();
+      renderSceneTabs();
+      attachController();
+      pushLog('info', '演示就绪 · ' + sceneText() + ' · ' + describeCurrent());
+      pushLog('info', '配置会自动保存到 localStorage 的 ' + STORAGE_KEY + '（与宿主默认键隔离），刷新页面后仍然保留。');
+    })();
+  </script>
+</body>
+</html>
